@@ -1,0 +1,336 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Colors */
+  --color-accent: #C2410C;
+  --color-success: #14532D;
+  --color-warning: #B45309;
+
+  --color-light-primary: #003B1B;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #14532D;
+  --color-light-on-primary-container: #87C695;
+  --color-light-secondary: #AC3400;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFEDE8;
+  --color-light-on-secondary-container: #5D1900;
+  --color-light-tertiary: #591D28;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #FFD9DC;
+  --color-light-on-tertiary-container: #591D28;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F8FAF4;
+  --color-light-on-background: #191C19;
+  --color-light-surface: #F8FAF4;
+  --color-light-surface-dim: #D8DBD5;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F2F4EE;
+  --color-light-surface-container: #ECEFE9;
+  --color-light-surface-container-high: #E7E9E3;
+  --color-light-surface-container-highest: #E1E3DD;
+  --color-light-on-surface: #191C19;
+  --color-light-surface-variant: #DCE5DA;
+  --color-light-on-surface-variant: #404941;
+  --color-light-outline: #717970;
+  --color-light-outline-variant: #C0C9BE;
+  --color-light-inverse-surface: #2E312D;
+  --color-light-inverse-on-surface: #EFF2EB;
+  --color-light-inverse-primary: #96D5A3;
+
+  --color-dark-primary: #96D5A3;
+  --color-dark-on-primary: #00391A;
+  --color-dark-primary-container: #14532D;
+  --color-dark-on-primary-container: #87C695;
+  --color-dark-secondary: #FFB59D;
+  --color-dark-on-secondary: #5D1800;
+  --color-dark-secondary-container: #B43700;
+  --color-dark-on-secondary-container: #FFD8CC;
+  --color-dark-tertiary: #FFB2BB;
+  --color-dark-on-tertiary: #571C27;
+  --color-dark-tertiary-container: #75333E;
+  --color-dark-on-tertiary-container: #F79EAA;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #111411;
+  --color-dark-on-background: #E1E3DD;
+  --color-dark-surface: #111411;
+  --color-dark-surface-dim: #111411;
+  --color-dark-surface-bright: #373A36;
+  --color-dark-surface-container-lowest: #0C0F0C;
+  --color-dark-surface-container-low: #191C19;
+  --color-dark-surface-container: #1D201D;
+  --color-dark-surface-container-high: #272B27;
+  --color-dark-surface-container-highest: #323632;
+  --color-dark-on-surface: #E1E3DD;
+  --color-dark-surface-variant: #404941;
+  --color-dark-on-surface-variant: #C0C9BE;
+  --color-dark-outline: #8A9389;
+  --color-dark-outline-variant: #404941;
+  --color-dark-inverse-surface: #E1E3DD;
+  --color-dark-inverse-on-surface: #2E312D;
+  --color-dark-inverse-primary: #2E6A41;
+
+  /* Border Radii */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-DEFAULT: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 32px;
+
+  /* Fonts */
+  --font-display: "Syne", sans-serif;
+  --font-headline: "Syne", sans-serif;
+  --font-title: "Commissioner", sans-serif;
+  --font-body: "Commissioner", sans-serif;
+  --font-label: "Fira Code", monospace;
+
+  /* Font Sizes + Line Heights + Letter Spacing + Weights */
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 60px;
+  --text-display-lg--letter-spacing: -1.5px;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.75px;
+  --text-display-lg-mobile--font-weight: 800;
+
+  --text-display-md: 40px;
+  --text-display-md--line-height: 46px;
+  --text-display-md--letter-spacing: -1px;
+  --text-display-md--font-weight: 700;
+
+  --text-display-md-mobile: 28px;
+  --text-display-md-mobile--line-height: 34px;
+  --text-display-md-mobile--letter-spacing: -0.5px;
+  --text-display-md-mobile--font-weight: 700;
+
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 38px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 700;
+
+  --text-headline-sm: 20px;
+  --text-headline-sm--line-height: 26px;
+  --text-headline-sm--letter-spacing: 0px;
+  --text-headline-sm--font-weight: 600;
+
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 26px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.25px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-label-sm--font-weight: 500;
+
+  /* Transition Durations & Timing Functions */
+  --transition-duration-state-change: 150ms;
+  --transition-duration-surface-enter: 260ms;
+  --transition-duration-surface-exit: 180ms;
+  --transition-duration-portrait-float: 6000ms;
+
+  --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-surface-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-portrait-float: ease-in-out;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-light-primary);
+    outline-offset: 2px;
+  }
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@keyframes portraitFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes orbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes spinLoader {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-portrait-float {
+  animation: portraitFloat 6s ease-in-out infinite;
+}
+
+.animate-orbit-spin {
+  animation: orbitSpin 26s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.spin-loader {
+  animation: spinLoader 0.75s linear infinite;
+}
+
+/* Restrained section entrance transition */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth CSS grid-row accordion for project architecture panels */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 180ms ease;
+}
+
+.accordion-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+.offset-frame {
+  box-shadow: 6px 6px 0px 0px #003B1B;
+}
+
+.offset-frame-accent {
+  box-shadow: 5px 5px 0px 0px #AC3400;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-portrait-float,
+  .animate-orbit-spin,
+  .animate-fade-up,
+  .spin-loader {
+    animation: none !important;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .accordion-panel {
+    transition: none !important;
+  }
+}
